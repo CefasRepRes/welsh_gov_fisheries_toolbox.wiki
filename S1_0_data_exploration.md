@@ -1,20 +1,16 @@
----
-title: "0_data_exploration"
-author: "Roi & Mike"
-date: "03/03/2023"
-output: html_document
----
+# Data Cleaning and Quality Control
 
-```{r setup, include=FALSE}
+## Load required libraries
+
+
+```r 
 knitr::opts_chunk$set(echo = TRUE)
 
 library(lubridate)
 library(dplyr)
 library(sf)
 library(ggplot2)
-```
-
-# Data Cleaning and Quality Control
+``` 
 
 ## Explore the statistics from EFLALO to get fleet statistics and characterisation
 
