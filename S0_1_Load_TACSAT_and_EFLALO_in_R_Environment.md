@@ -1,9 +1,9 @@
-This script follows up from the EFLALO and TACSAT extraction SQL script. The EFLALO and TACSAT must be available in analysts computers with the following names : 
+This script follows up from the EFLALO and TACSAT extraction SQL script. The EFLALO and TACSAT must be available in analysts computers with the following names: 
 
-### -   eflalo_ft.csv
-### -   eflalo_le.csv
-### -   eflalo_spe.csv
-### -   tacsat.csv
+#### -   eflalo_ft.csv
+#### -   eflalo_le.csv
+#### -   eflalo_spe.csv
+#### -   tacsat.csv
 
 ## Setup
 ```r
@@ -21,7 +21,7 @@ library(ggplot2)    ## R Package for plotting and graphs
 
 ## Load eflalo data blocks and merge them into one dataframe
 
-check the working directory, where all paths are based from, by default. Then read in the eflalo_ft data block. Header = F tells R whether or not to expect the first row to be the headers for each column. If this were set to T for TRUE, it would assume the first row of data was the column names. The sep = part of the function is used as the data will be presented in a csv format, so the values in each row are separated by commas, which is chosen here.
+Check the working directory, where all paths are based from, by default. Then read in the eflalo_ft data block. Header = F tells R whether or not to expect the first row to be the headers for each column. If this were set to T for TRUE, it would assume the first row of data was the column names. The sep = part of the function is used as the data will be presented in a csv format, so the values in each row are separated by commas, which is chosen here.
 
 ```r
 getwd() # see the present working directory
@@ -46,7 +46,7 @@ summary(eflalo_ft)  # additional statistics for numeric columns
 
 Now repeat for the eflalo_le data block.
 
-```{r eflalo le, include=FALSE}
+```r
 eflalo_le = read.csv(file = '.\\..\\data\\eflalo_le.csv', header = F, sep = ','  , fileEncoding = 'UTF-8-BOM')
 
 names(eflalo_le)  = c ( "LE_ID", "LE_CDAT", "LE_STIME", "LE_ETIME", "LE_SLAT", "LE_SLON", "LE_ELAT", "LE_ELON", "LE_GEAR", "LE_MSZ", "LE_RECT", "LE_DIV", "LE_MET", "EFLALO_FT_FT_REF")
@@ -58,7 +58,7 @@ dim(eflalo_le)
 
 And now for the eflalo_spe data block.
 
-```{r eflalo spe, include=FALSE}
+```r
 eflalo_spe = read.csv(file = '.\\..\\data\\eflalo_spe.csv', header = F, sep = ','  , fileEncoding = 'UTF-8-BOM')
 
 names(eflalo_spe)  = c ( "EFLALO_LE_LE_ID", "EFLALO_FT_FT_REF","LE_SPE", "LE_KG", "LE_VALUE"  )
@@ -68,9 +68,9 @@ str(eflalo_spe)
 dim(eflalo_spe)
 ```
 
-Join the blocks together to make the complete EFLALO dataset. An inner join retains all data rows that have a match in the other columns. Check the results with head() and str().
+Join the blocks together to make the complete EFLALO dataset. An inner join retains all data rows that have a match in the other datasets. If a row does not have a matching entry in the corresponding column of the other dataset(s), it will be excluded from the result. Check the outcome with head() and str().
 
-```{r merge eflalo, include=FALSE}
+```r
 eflalo =    eflalo_ft %>%
             inner_join (eflalo_le , by =  c("FT_REF" = "EFLALO_FT_FT_REF")) %>%
             inner_join(eflalo_spe, by = c("LE_ID" = "EFLALO_LE_LE_ID"   ))
@@ -79,14 +79,14 @@ head (eflalo)
 str(eflalo)
 ```
 
-Some field require some formatting. the ymd() function orientates the selected columns with dates, into a year-month-day format. Columns with time values associated can be formatted using ymd_hms.
+Some fields require some formatting. The ymd() function orientates the selected columns with dates, into a year-month-day format. Columns with time values associated can be formatted using ymd_hms.
 
 The vessel length field (VE_LEN) is required to be in numerical format; as.numeric sorts that out.
 
 Finally, the year and month columns are created by pulling the information from the previously formatted columns.
 
-```{r eflalo column formatting, include=FALSE}
-eflalo$FT_DDAT =  ymd( eflalo$FT_DDAT   )  ## ymd lubridate function to CAST date into Year Mond Day date format
+```r
+eflalo$FT_DDAT =  ymd( eflalo$FT_DDAT   )  ## ymd lubridate function to CAST date into Year-Month-Day date format
 eflalo$FT_LDAT =   ymd(eflalo$FT_LDAT  ) 
 eflalo$LE_CDAT =   ymd_hms(eflalo$LE_CDAT  ) 
 eflalo$FT_DDATIM = ymd_hms( eflalo$FT_DDATIM   ) 
@@ -103,7 +103,7 @@ eflalo$Month = month(eflalo$FT_LDATIM)
 
 Load in the tacsat dataset and format the names in the same manner as with the previous eflalo data blocks.
 
-```{r load tacsat, include=FALSE}
+```r
 tacsat = read.csv(file = '.\\..\\data\\tacsat.csv', header = F, sep = ','  , fileEncoding = 'UTF-8-BOM')
 
 names(tacsat)  = c ( "VE_REF", "SI_LATI", "SI_LONG", "SI_DATE", "SI_TIME", "SI_DATIM", "SI_SP", "SI_HE", "SI_HARB", "SI_STATE", "SI_FT", "INTV", "SI_YEAR" )
@@ -111,21 +111,21 @@ names(tacsat)  = c ( "VE_REF", "SI_LATI", "SI_LONG", "SI_DATE", "SI_TIME", "SI_D
 
 Check the summaries as with eflalo.
 
-```{r tacsat summarisation, include=FALSE}
+```r
 dim(tacsat)
 head (tacsat)
 str(tacsat)
 ```
 
-Create a backup of the tacsat dataframe. This is done so if some processing does not go correctly or as expected, the data is already loaded in the correct format and can easily be reverted to if necessary. The tacsat dataframe is simply copied into another dataframe under a different name.
+Create a backup of the tacsat dataframe. This is done so if some processing does not go correctly or as expected, the data is already loaded in the correct format and can easily be reverted to if necessary, without having to re-run the prior processing. The tacsat dataframe is simply copied into another dataframe under a different name.
 
-```{r tacsat backup, include=FALSE}
+```r
 tacsat_bk = tacsat  # create a backup of the data.frame
 ```
 
 Format dates, times and numerical columns for consistency purposes. These will be in the same format as the EFLALO data. Also filter to see how many NAs are present in the speed column (SI_SP). This does not change the data as it is not applying the command to the object. It simply prints the number of rows containing NAs. If there are a large number, this can be investigated.
 
-```{r tacsat column formatting, include=FALSE}
+```r
 tacsat$SI_DATE  =  ymd( tacsat$SI_DATE   )  
 tacsat$SI_DATIM  =   ymd_hms(tacsat$SI_DATIM  ) 
 tacsat$SI_SP = as.numeric(tacsat$SI_SP)
