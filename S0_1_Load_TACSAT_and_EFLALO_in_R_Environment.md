@@ -8,7 +8,7 @@
 ### -   tacsat.csv
 
 ## Setup
-```{r setup, include=FALSE}
+```r
 knitr::opts_chunk$set(echo = TRUE)
 
 ## Load required libraries
@@ -25,7 +25,7 @@ library(ggplot2)    ## R Package for plotting and graphs
 
 check the working directory, where all paths are based from, by default. Then read in the eflalo_ft data block. Header = F tells R whether or not to expect the first row to be the headers for each column. If this were set to T for TRUE, it would assume the first row of data was the column names. The sep = part of the function is used as the data will be presented in a csv format, so the values in each row are separated by commas, which is chosen here.
 
-```{r eflalo ft, include=FALSE}
+```r
 getwd() # see the present working directory
 
 eflalo_ft = read.csv(file = '.\\..\\data\\eflalo_ft.csv', header = F, sep = ','  , fileEncoding = 'UTF-8-BOM')
@@ -33,13 +33,13 @@ eflalo_ft = read.csv(file = '.\\..\\data\\eflalo_ft.csv', header = F, sep = ',' 
 
 Currently, the columns are not named correctly. This can be rectified with the names() function, which is followed by a list of strings containing the new names for the columns. They will be applied in order, so it is important they are aligned correctly with their respective data.
 
-```{r names eflalo ft, include=FALSE}
+```r
 names(eflalo_ft)  = c ( "FT_REF", "FT_DCOU", "FT_DHAR", "FT_DDAT", "FT_DTIME", "FT_DDATIM", "FT_LCOU", "FT_LHAR", "FT_LDAT", "FT_LTIME", "FT_LDATIM", "VE_REF", "VE_FLT", "VE_COU","VE_FA", "VE_LEN", "VE_KW", "VE_TON", "FT_YEAR")
 ```
 
 Check the data with the following summarisation commands.
 
-```{r eflalo ft summary, include=FALSE}
+```r
 head (eflalo_ft)    # calls the first 6 rows
 str(eflalo_ft)      # gives details about each column
 dim(eflalo_ft)      # prints the number of rows and columns in the dataframe
