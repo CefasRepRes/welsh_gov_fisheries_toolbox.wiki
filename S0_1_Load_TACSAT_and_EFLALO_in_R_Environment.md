@@ -1,5 +1,11 @@
 # 1_Load_TACSAT_and_EFLALO_in_R_environment
 
+## This script follows up from the EFLALO and TACSAT extraction SQL script. The EFLALO and TACSAT must be available in analysts computers with the following names : 
+
+### -   eflalo_ft.csv
+### -   eflalo_le.csv
+### -   eflalo_spe.csv
+### -   tacsat.csv
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
