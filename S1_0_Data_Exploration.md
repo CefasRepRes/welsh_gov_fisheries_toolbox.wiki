@@ -1,9 +1,4 @@
----
-title: "0_data_exploration"
-author: "Roi & Mike"
-date: "03/03/2023"
-output: html_document
----
+## Setup
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
