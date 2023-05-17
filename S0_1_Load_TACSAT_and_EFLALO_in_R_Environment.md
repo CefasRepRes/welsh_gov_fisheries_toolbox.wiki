@@ -112,7 +112,7 @@ head (tacsat)
 str(tacsat)
 ```
 
-Create a backup of the tacsat dataframe. This is done so if some processing does not do correctly or as expected, the data is already loaded in the correct format and can easily be reverted to if necessary. The tacsat dataframe is simply copied into another dataframe under a different name.
+Create a backup of the tacsat dataframe. This is done so if some processing does not go correctly or as expected, the data is already loaded in the correct format and can easily be reverted to if necessary. The tacsat dataframe is simply copied into another dataframe under a different name.
 
 ```{r tacsat backup, include=FALSE}
 tacsat_bk = tacsat  # create a backup of the data.frame
