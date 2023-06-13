@@ -327,6 +327,8 @@ bbox_aoi =  coord_bbox %>%
 
 #### create the grids at different resolutions
 
+0.05 degree grid resolution.
+
 ```r
 cell_resolution_005 = 0.05 
 csquare_resolution_005 = 0.05
@@ -345,6 +347,7 @@ csquares_0_05_split_centroids = st_bind_cols( grid_0_05,
                                          lat = round ( grid_0_05_centroid[,"Y"],5))
 ```
 
+0.01 degree grid resolution.
 
 ```r
 cell_resolution_001 = 0.01 
