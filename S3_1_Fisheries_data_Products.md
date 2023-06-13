@@ -325,7 +325,7 @@ bbox_aoi =  coord_bbox %>%
   st_set_crs(4326)
 ```
 
-#### create the grids at different resolutions
+### Create the grids at different resolutions
 
 0.05 degree grid resolution.
 
